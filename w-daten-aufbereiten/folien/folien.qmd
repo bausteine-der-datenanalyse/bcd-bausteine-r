@@ -18,18 +18,30 @@ source(rprojroot::has_file("_bcd-setup.R")$find_file("_bcd-setup.R"))
 
 ## Tidy data
 
+[]{.down40}
+
 > "Happy families are all alike; every unhappy family is unhappy in its own way." — Leo Tolstoy
+
+[]{.down40}
+
+. . .
 
 > "Tidy datasets are all alike, but every messy dataset is messy in its own way." — Hadley Wickham
 
-Tidy data (aufgeräumte Daten)
+[]{.down40}
+
+. . .
+
+### Tidy data (aufgeräumte Daten)
 
 - In jeder Spalte steht eine Variable
 - In jeder Zeile steht eine Beobachtung
 - In jeder Zelle steht ein Wert
 - Wir haben alle Variablen, die wir benötigen
 
-[]{.up30}
+[]{.down20}
+
+. . .
 
 → Nicht immer so eindeutig, wie es hier klingt
 
@@ -37,22 +49,23 @@ Tidy data (aufgeräumte Daten)
 
 []{.down120}
 
-- Daten sind dann aufgeräumt, wenn das, was man vorhat, einfach umzusetzen ist
+- Daten aufgeräumt, wenn das, was man vorhat, einfach umzusetzen ist
+
 - Zum Beispiel plotten
 
 # Der Pipe-Operator `|>`
 
 ## Verkettete Funktion $f(x) = \sin\left(\sqrt{ e^x } \right)$
 
-**Mit geschachtelten Funktionen**
+### Mit geschachtelten Funktionen
 
 ```{r}
 sin(sqrt(exp(1.5)))
 ```
 
-→ Zuerst wird $e^{1.5}$ berechnet, dann die Wurzel gezogen und danach der Sinus ermittelt
+→ Zuerst $e^{1.5}$, dann die Wurzel und danach der Sinus
 
-**Mit Pipe-Operator**
+### Mit Pipe-Operator
 
 ```{r}
 1.5 |> exp() |> sqrt() |> sin()
@@ -61,6 +74,8 @@ sin(sqrt(exp(1.5)))
 → Operator `|>` fügt linke Seite als erstes Argument der Funktion rechts ein
 
 ## Verkettete Funktion $f(x) = \sin\left(\sqrt{ e^x } \right)$
+
+[]{.down100}
 
 ![](bilder/pipes.svg)
 
@@ -71,6 +86,7 @@ sin(sqrt(exp(1.5)))
 []{.down120}
 
 - In der Datenquelle stehen mehr Informationen als benötigt
+
 - Die Namen der Merkmale sind in der Datei nicht gut gewählt
 
 ## Beispieldatensatz: Geschwindigkeitsmessung
@@ -91,6 +107,7 @@ d_uni |> select(Datum, Geschwindigkeit, "Länge (cm)", Fahrzeug)
 ```
 
 - Variablen angeben, die beibehalten werden sollen
+
 - Anführungszeichen bei Namen mit Leerzeichen
 
 ## Variablen entfernen mit `select()`
@@ -100,6 +117,7 @@ d_uni |> select(-Fahrtrichtung, -Abstand, -"Länge (Radar)")
 ```
 
 - Variablen mit vorangestelltem `-` werden entfernt
+
 - Anführungszeichen bei Namen mit Leerzeichen
 
 ## Variablen umbenennen mit `select()`
@@ -109,7 +127,8 @@ d_uni |> select(Datum, v = Geschwindigkeit, L = "Länge (cm)", Fahrzeug)
 ```
 
 - Auswählen und umbenennen mit `neuer_name = alter_name`
-- Andere Variablen einfach beibehalten
+
+- Nicht umbenannte Variablen behalten ihren Namen
 
 ## Variablen nach Muster auswählen
 
@@ -121,6 +140,8 @@ d <- tibble(A_X = 1:2, B_X = 3:4, C_X = 5:6, X_A = 7:8, X_B = 9:10, X_C = 11:12,
 #| echo: false
 d
 ```
+
+[]{.up20}
 
 :::: {.columns}
 ::: {.column width=50%}
@@ -148,6 +169,7 @@ d |> select(-ends_with("_X"))
 ::::
 
 - Mit `starts_with()` und `ends_with()` Muster für Namen festlegen
+
 - Funktioniert auch wieder mit `-`
 
 ## Variablen umbenennen mit `rename()`
@@ -157,6 +179,7 @@ d_uni |> rename(v = Geschwindigkeit, laenge = "Länge (Radar)")
 ```
 
 - Variable umbenennen mit `neuer_name = alter_name`
+
 - Alle anderen Variablen werden beibehalten
 
 # Beobachtungen auswählen mit `filter()` und `slice()`
@@ -166,6 +189,7 @@ d_uni |> rename(v = Geschwindigkeit, laenge = "Länge (Radar)")
 []{.down120}
 
 - Wenn einzelne Werte aussortiert werden sollen
+
 - Wenn man sich nur für bestimmte Beobachtungen interessiert
 
 ## Beispieldatensatz
@@ -187,22 +211,24 @@ d |> filter(Fahrzeug == "LKW")
 
 - Bedingung als logischer Ausdruck mit Name der Variablen
 
-## Filter: Nur LKW schneller als 60km/h
+## Filter: Nur LKW schneller als 60 km/h
 
 ```{r}
 d |> filter(Fahrzeug == "LKW" & Geschwindigkeit > 60)
 ```
 
 - Bedingung als logischer Ausdruck mit Name der Variablen
+
 - Logisches und: `&`
 
-## Filter: Nur LKW oder Fahrzeuge schneller 80km/h
+## Filter: Nur LKW oder Fahrzeuge schneller als 80 km/h
 
 ```{r}
 d |> filter(Fahrzeug == "LKW" | Geschwindigkeit > 80)
 ```
 
 - Bedingung als logischer Ausdruck mit Name der Variablen
+
 - Logisches oder: `|`
 
 ## Filter: Fahrzeugtyp nicht erkannt
@@ -249,6 +275,7 @@ d |> slice_tail(n = 10)
 :::
 
 - Erste oder letzte `n` (Anzahl) Beobachtungen auswählen
+
 - Dabei: `head` wie Kopf und `tail` wie Schwanz oder Ende
 
 ## Auswahl kleinste oder größte Beobachtungen
@@ -267,8 +294,8 @@ d |> slice_max(Geschwindigkeit, n = 10)
 :::
 
 - Die kleinsten und größten `n` (Anzahl) Beobachtungen auswählen
-- `min` wie Minimum und `max` wie Maximum
 
+- `min` wie Minimum und `max` wie Maximum
 
 # Beobachtungen sortieren mit `arrange()`
 
@@ -277,6 +304,7 @@ d |> slice_max(Geschwindigkeit, n = 10)
 []{.down120}
 
 - Wenn man sich für die größten oder kleinsten Werte interessiert
+
 - Um die Reihenfolge beim Plotten zu ändern, so dass bestimmte Objekte über anderen liegen
 
 ## Beobachtungen mit kleinster Geschwindigkeit
@@ -295,23 +323,25 @@ d |> arrange(desc(Geschwindigkeit))
 
 - Mit `desc()` absteigend sortieren
 
-## Nach mehreren Kriterien sortieren (1/2)
+## Nach mehreren Kriterien sortieren 1/2
 
 ```{r}
 d |> arrange(Fahrzeug, Geschwindigkeit)
 ```
 
 - Zuerst nach Fahrzeugen sortieren
+
 - Innerhalb einer Fahrzeuggruppe nach Geschwindigkeit angeordnet
 
-## Nach mehreren Kriterien sortieren (2/2)
+## Nach mehreren Kriterien sortieren 2/2
 
 ```{r}
 d |> arrange(Geschwindigkeit, Fahrzeug)
 ```
 
 - Zuerst nach der Geschwindigkeit sortieren
-- Innerhalb einer Geschwindigkeiten nach Fahrzeugen angeordnet
+
+- Bei gleicher Geschwindigkeit nach Fahrzeugen angeordnet
 
 # Variablen hinzufügen oder verändern mit `mutate()`
 
@@ -320,16 +350,17 @@ d |> arrange(Geschwindigkeit, Fahrzeug)
 []{.down120}
 
 - Wenn aus den vorliegenden Werten neue Werte berechnet werden sollen
+
 - Wenn bestehende Werte verändert werden sollen (typischerweise: Datum)
 
 ## Geschwindigkeit runden
 
 ```{r}
-d |> mutate(V10 = signif(Geschwindigkeit, digits = 1))
+d |> mutate(V10 = round(Geschwindigkeit, digits = -1))
 ```
 
 - `neue_variable = Ausdruck(alte_variablen)`
-- Mit `signif()` auf eine signifikante Stellte gerundet
+- Mit `round()` und `digits = -1` auf Zehner gerundet
 
 ## Datum konvertieren 1/2
 
@@ -371,11 +402,13 @@ d |>
 
 - `floor_date(x, unit)` rundet ab auf angegebene Einheit
 
+- Uhrzeit 00:00:00 wird in der Tabelle nicht angezeigt
+
 ## Alles in einem Rutsch {.smaller}
 
 ```{r}
 d_unistrasse <- read_excel("daten/unistrasse-2017-2.xlsx", sheet = "raw(T)", range = "B2:H20712") |>
-  select(Datum, Fahrzeug = Fahrzeug, L = `Länge (cm)`, v = Geschwindigkeit) |>
+  select(Datum, Fahrzeug, L = "Länge (cm)", v = Geschwindigkeit) |>
   filter(!is.na(Fahrzeug)) |>
   mutate(
     Datum = dmy_hms(Datum, tz = "Europe/Berlin"),
@@ -386,6 +419,7 @@ d_unistrasse
 ```
 
 - Mehrere Operationen nacheinander ausgeführt
+
 - Lesbarkeit: Jede Operation in eine eigene Zeile
 
 ## Damit: Plot Uhrzeit und Geschwindigkeit
@@ -395,7 +429,7 @@ ggplot(data = d_unistrasse) +
   geom_hex(mapping = aes(x = Uhrzeit, y = v))
 ```
 
-- Histogramm der Geschwindigkeitsverteilung über Uhrzeit
+- Zweidimensionales Histogramm: Geschwindigkeitsverteilung über Uhrzeit
 
 ## Bedingte Anweisung mit `if_else()`
 
@@ -404,7 +438,9 @@ d |> mutate(Raser = if_else(Geschwindigkeit >= 70, "Ja", "Nein"))
 ```
 
 - Erster Parameter: Bedingung als logischer Ausdruck
+
 - Zweiter Parameter: Wert falls Bedingung erfüllt
+
 - Dritter Parameter: Wert falls Bedingung nicht erfüllt
 
 # Zusammenfassen mit `summarize()` und `group_by()`
@@ -414,18 +450,25 @@ d |> mutate(Raser = if_else(Geschwindigkeit >= 70, "Ja", "Nein"))
 []{.down120}
 
 - Um Ausprägungen zu zählen
+
 - Wenn Kenngrößen von Verteilungen benötigt werden
 
 ## Nur `summarize()`
 
 ```{r}
 d_unistrasse |>
-  summarise(Anzahl = n(), Mittelwert = mean(v), Standardabweichung = sd(v))
+  summarize(Anzahl = n(), Mittelwert = mean(v), Standardabweichung = sd(v))
 ```
 
 - Wie `mutate()`, aber Funktionen werden auf alle Werte angewendet
+
 - Beobachtungen zählen mit `n()`
+
 - Funktionen `mean()` und `sd()` wie gehabt
+
+[]{.down20}
+
+. . .
 
 → In dieser Form nicht besonders nützlich
 
@@ -434,22 +477,25 @@ d_unistrasse |>
 ```{r}
 d_unistrasse |>
   group_by(Fahrzeug) |>
-  summarise(Anzahl = n(), Mittelwert = mean(v), Standardabweichung = sd(v))
+  summarize(Anzahl = n(), Mittelwert = mean(v), Standardabweichung = sd(v))
 ```
 
 - Daten mit `group_by()` nach Kriterium gruppieren
-- Danach wird mit `summarize()` zusammenfassen
+
+- Danach wird mit `summarize()` zusammengefasst
   * Gruppierungsmerkmal(e) bleiben erhalten
   * Funktionen in `summarize()` werden auf Gruppen angewendet
+
+[]{.down20}
+
+. . .
 
 → In Kombination **sehr** flexibel einsetzbar
 
 ## Beispiel: 15-Minuten Geschwindigkeit
 
 ```{r}
-d <- d_unistrasse |>
-  group_by(D15) |>
-  summarise(VMit = mean(v))
+d <- d_unistrasse |> group_by(D15) |> summarize(VMit = mean(v))
 ggplot(data = d, mapping = aes(x = D15, y = VMit)) + geom_line() + geom_point()
 ```
 
@@ -472,7 +518,12 @@ d_unistrasse |> group_by(Fahrzeug) |> str()
 []{.down120}
 
 - `pivot_longer()`: Wenn Namen von Variablen Werte sein sollten
+
 - `pivot_wider()`: Wenn Werte Namen von Variablen sein sollten
+
+[]{.down20}
+
+. . .
 
 → Manchmal sind auch beide Varianten notwendig
 
@@ -481,15 +532,21 @@ d_unistrasse |> group_by(Fahrzeug) |> str()
 ![](bilder/table-wide-long.svg)
 
 - Man spricht von breiten (*wide*) und langen (*long*) Tabellenformaten
+
 - Aufgeräumte Daten *(tidy data)* sind meistens lang
 
-→ Was man wirklich braucht hängt von der konkreten Situation ab
+[]{.down20}
+
+. . .
+
+→ Was man wirklich braucht, hängt von der konkreten Situation ab
 
 ## Beispiel: Energieträger (Quelle: BMWi)
 
 ![](bilder/table-wide.svg)
 
 - Unpraktisch zum Plotten und Weiterverarbeiten
+
 - Wir würden gerne
   - Die Spalte Energieträger beibehalten
   - Aus den Variablennamen 1990-2017 das Merkmal Jahr machen
@@ -513,7 +570,9 @@ d_et_wide |> pivot_longer(cols = "1990":"2017", names_to = "Jahr", values_to = "
 ```
 
 - Variablen `1990` bis `2017` umordnen
+
 - `names_to = Name`: Variable für alte Variablennamen
+
 - `values_to = Name`: Variable für Werte
 
 ## Transformation mit `pivot_longer()` 2/2
@@ -523,7 +582,9 @@ d_et_wide |> pivot_longer(cols = !Energieträger, names_to = "Jahr", values_to =
 ```
 
 - Alle Variablen außer `Energieträger` umordnen
+
 - `names_to = Name`: Variable für alte Variablennamen
+
 - `values_to = Name`: Variable für Werte
 
 ## Beispiel vollständig
@@ -538,6 +599,7 @@ ggplot(data = d_et_long) +
 ```
 
 - In einem Rutsch einlesen und weiterverarbeiten
+
 - Jahr in Zahl konvertieren mit `mutate()`
 
 ## Werte verteilen mit `pivot_wider()`
@@ -547,8 +609,10 @@ d_et_long |> pivot_wider(names_from = Energieträger, values_from = Verbrauch)
 ```
 
 - `names_from = Name`: Variable mit neuen Variablennamen
+
 - `values_from = Name`: Variable mit Werten, die verteilt werden sollen
-- Damit transponierte der ursprünglichen Tabelle
+
+- Ergebnis: die ursprüngliche Tabelle, transponiert
 
 # Dataframes verknüpfen mit `left_join()`
 
@@ -557,7 +621,8 @@ d_et_long |> pivot_wider(names_from = Energieträger, values_from = Verbrauch)
 []{.down120}
 
 - Wenn zwei Dataframes kombiniert werden sollen
-- Wenn in einer Spalte Kürzel stehen, die in einem anderen Dataframe hinterlegt sind
+
+- Für Kürzel, die in einem anderen Dataframe hinterlegt sind
 
 ## Dataframes über einen Schlüssel miteinander verknüpfen
 
@@ -568,8 +633,11 @@ d_et_long |> pivot_wider(names_from = Energieträger, values_from = Verbrauch)
 []{.down40}
 
 - Tabellen sind über gemeinsames Merkmal (gelb) miteinander verknüpft
+
 - Neue Tabelle mit Werten zu Verknüpfungsmerkmal
+
 - Schlüssel in zweiter Tabelle nicht vorhanden: NAs einsetzen
+
 - Schlüssel müssen in zweiter Tabelle eindeutig sein!
 
 ## Dataframes
@@ -595,24 +663,29 @@ d_abteilungen
 ## Verknüpfung der Dataframes mit `left_join()`
 
 ```{r}
-#| message: false
-d_mitarbeitende |> left_join(d_abteilungen)
+d_mitarbeitende |> left_join(d_abteilungen, by = join_by(a_id))
 ```
 
 - Dataframes müssen ein Merkmal gemeinsam haben
+
+- Gemeinsames Merkmal mit `by = join_by(...)` angeben
+
 - Gegebenenfalls Merkmal mit `rename()` umbenennen (wie `select()`)
+
 - Left in `left_join()`: Alle Zeilen aus linker Tabelle werden übernommen
+
 - Andere Varianten (`inner_join()` etc.) für Spezialfälle
-- Ausgabe von `left_join` unterdrücken mit `#| message: false`
 
 ## Anwendung: Kodierte Werte 1/3
 
 ![](bilder/kodierte-werte.svg)
 
 - In den Rohdaten sind Codes eingetragen und nicht Werte
+
 - Warum macht man das?
-  - Arbeit sparen wenn Werte von Hand eingetragen werden
+  - Arbeit sparen, wenn Werte von Hand eingetragen werden
   - Speicherplatz sparen bei umfangreichen Tabellen
+
 - Für statistische Auswertung: Dataframe mit Werten
 
 ## Anwendung: Kodierte Werte 2/3
@@ -654,19 +727,19 @@ d_ud_k2
 ## Anwendung: Kodierte Werte 3/3
 
 ```{r}
-#| message: false
 d_ud |>
-  left_join(d_ud_k1) |>
-  left_join(d_ud_k2) |>
+  left_join(d_ud_k1, by = join_by(ort_code)) |>
+  left_join(d_ud_k2, by = join_by(unfalltyp_code)) |>
   select(-ends_with("_code"))
 ```
 
 - Unfalldaten mit beiden Kodierungstabellen verknüpfen
-- Variable mit den Codes löschen
 
-# Dataframes aneinanderhängen `bind_rows()`/`bind_cols()`
+- Variablen mit den Codes löschen
 
-## Dataframes aneinander hängen {.smaller}
+# Dataframes aneinanderhängen mit `bind_rows()`/`bind_cols()`
+
+## Dataframes aneinanderhängen {.smaller}
 
 ```{r}
 d1 <- tibble(X = c("A", "B"), Y = c(1, 2))
@@ -715,6 +788,7 @@ d1 |> bind_rows(d2)
 Niederschlagsdaten vom Deutschen Wetterdienst
 
 - Wert -999 kennzeichnet eine fehlende Beobachtung
+
 - In R sollte das ein `NA` sein
 
 ## Werte durch NAs ersetzen 2/4
@@ -722,7 +796,7 @@ Niederschlagsdaten vom Deutschen Wetterdienst
 ```{r}
 d_ns <- read_delim(
   "daten/produkt_nieder_monat_18910101_20171231_00555.txt",
-  delim = ";", , trim_ws = TRUE, locale = locale(decimal_mark = ".", grouping_mark = ",")
+  delim = ";", trim_ws = TRUE, locale = locale(decimal_mark = ".", grouping_mark = ",")
 )
 ```
 
@@ -753,7 +827,7 @@ d_ns |>
   )
 ```
 
-- Mit `across` die Formel `~na_if(., -999)` auf mehrere Variablen anwenden
+- Mit `across()` die Formel `~na_if(.x, -999)` auf mehrere Variablen anwenden
 
 ## Werte auftrennen 1/2
 
@@ -771,12 +845,16 @@ d_z
 ## Werte auftrennen 2/2
 
 ```{r}
-d_z |> separate(X, c("Wert", "Name", "Laenge"))
+d_z |> separate_wider_delim(X, delim = ", ", names = c("Wert", "Name", "Laenge"))
 ```
 
-- Funktion `separate(...)` verteilt Werte auf Variablen
+- Funktion `separate_wider_delim(...)` verteilt Werte auf Variablen
+
 - Erster Parameter: Variable mit Ausgangswerten
-- Zweiter Parameter: Vektor mit neuen Namen
+
+- Parameter `delim`: Trennzeichen
+
+- Parameter `names`: Vektor mit neuen Namen
 
 ## Gruppiertes `mutate()` 1/3
 
@@ -785,6 +863,7 @@ d_et_long
 ```
 
 - Gesucht: Neue Variable mit dem anteiligen Energieverbrauch
+
 - Wert ist 100 x Energieverbrauch / Gesamtverbrauch im Jahr
 
 ## Gruppiertes `mutate()` 2/3
@@ -802,6 +881,7 @@ d
 ```
 
 - Daten nach Jahren gruppieren
+
 - Mit `sum()` die Summe in einer Gruppe berechnen
 
 ## Gruppiertes `mutate()` 3/3
@@ -812,6 +892,7 @@ d |>
 ```
 
 - Kontrolle: Die Anteile müssen sich zu 100% addieren
+
 - 38 + 14 + 11 + 21 + 13 + 1 + 2 = 100, passt also!
 
 ## Gruppiertes `slice()` 1/2
@@ -825,25 +906,30 @@ d_unistrasse
 ## Gruppiertes `slice()` 2/2
 
 ```{r}
-d_unistrasse |> select(-D15) |>
+d_unistrasse |>
+  select(-D15) |>
   group_by(Fahrzeug) |>
-  slice_max(v, n = 1) |> ungroup()
+  slice_max(v, n = 1) |>
+  ungroup()
 ```
 
 - Nach Fahrzeugtyp gruppieren
-- Mit `slice_max(v, n = 1)` schnellstes Fahrzeug heraussuchen
-- Alternativ mit `summarize()`
 
-## Werte ersetzen mit `recode()` 1/2 {.smaller}
+- Mit `slice_max(v, n = 1)` schnellstes Fahrzeug heraussuchen
+
+- Mit `summarize()` und `max(v)` nur die Geschwindigkeit, nicht die ganze Beobachtung
+
+## Werte ersetzen mit `replace_values()` 1/3 {.smaller}
 
 ```{r}
 d_et_wide
 ```
 
 - Bezeichnungen teilweise zu lang
+
 - Verweise auf Erläuterungen für statistische Auswertung nicht hilfreich
 
-## Werte ersetzen mit `recode()` 2/3 {.smaller}
+## Werte ersetzen mit `replace_values()` 2/3 {.smaller}
 
 ```{r}
 d_et_wide |>
@@ -859,7 +945,7 @@ d_et_wide |>
 
 - Ersetzen mit `"Alter Wert" ~ "Neuer Wert"`
 
-## Werte ersetzen mit `recode()` 3/3 {.smaller}
+## Werte ersetzen mit `replace_values()` 3/3 {.smaller}
 
 ```{r}
 alt <- c("Erdgas, Erdölgas", "Wasser- und Windkraft 1) 3)", "andere Erneuerbare 2)")
