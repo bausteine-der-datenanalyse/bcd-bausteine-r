@@ -11,7 +11,7 @@ library(tidyverse)
 
 ### Einlesen und Aufbereiten der Daten
 
-Lesen Sie die Datei aus `"daten/6342800.day` ein und bereiten Sie die Daten so auf, dass Sie einen Dataframe mit den folgenden Variablen erhalten:
+Lesen Sie die Datei `daten/6342800.day` ein und bereiten Sie die Daten so auf, dass Sie einen Dataframe mit den folgenden Variablen erhalten:
 
 - `Datum`: Datum als Date-Objekt
 - `Jahr`: Jahr der Messung
@@ -46,7 +46,7 @@ d_donau <- read_delim(
 Erstellen Sie folgende Plots:
 
 1. Streuplot der Abflüsse über die Zeit
-1. Einen Boxplot der Abflüsse für jedes Jahr
+1. Boxplot der Abflüsse für jedes Jahr
 
 ::: {.lm-scaffold}
 ```{r}
@@ -73,7 +73,7 @@ ggplot(data = d_donau) +
     outlier.size = 0.5
   ) +
   scale_x_discrete(breaks = seq(1900, 2010, by = 10)) +
-  labs(x = NULL, y = NULL)
+  labs(x = "Jahr", y = "Abfluss")
 ```
 :::
 
@@ -117,7 +117,7 @@ paste0("Zuwachs in 100 Jahren: ", round(zw, 1), "%")
 
 -   Anstatt $R^2$ können wir auch den Korrelationskoeffizienten $r$ berechnen und quadrieren
 
--   Zuwachs in Hundert Jahren ist die Steigung der Ausgleichsgeraden $\beta$ mal 100 Jahre mal 365 Tage pro Jahr bezogen auf den Mittelwert und in Prozent
+-   Zuwachs in 100 Jahren ist die Steigung der Ausgleichsgeraden $\beta$ mal 100 Jahre mal 365 Tage pro Jahr bezogen auf den Mittelwert und in Prozent
 :::
 
 ### Statistische Kennwerte
@@ -135,7 +135,7 @@ Kennwerte Abfluss
 
 ```{r}
 summary(d_donau$Abfluss)
-paste0("Standardabweichung Abfluss: ", sd(d_donau$Abfluss))
+paste0("Standardabweichung Abfluss: ", signif(sd(d_donau$Abfluss), 4))
 ```
 :::
 
@@ -153,7 +153,7 @@ Stellen Sie die Standardabweichung des Abflusses für jedes Jahr in einer Tabell
 ```{r}
 d_donau_sd <- d_donau |>
   group_by(Jahr) |>
-  summarise(sd = sd(Abfluss))
+  summarize(sd = sd(Abfluss))
 d_donau_sd
 ```
 :::
@@ -192,9 +192,9 @@ Bestimmen Sie die drei Jahre mit der jeweils kleinsten und jeweils größten Sta
 Jahre mit kleinster Standardabweichung
 
 ```{r}
-jahre <- (d_donau_sd |> arrange(sd) |> head(3))$Jahr
-d_donau_max_sd <- d_donau |> filter(Jahr %in% jahre)
-ggplot(data = d_donau_max_sd, mapping = aes(x = Datum, y = Abfluss)) +
+jahre <- d_donau_sd |> slice_min(sd, n = 3) |> pull(Jahr)
+d_donau_min_sd <- d_donau |> filter(Jahr %in% jahre)
+ggplot(data = d_donau_min_sd, mapping = aes(x = Datum, y = Abfluss)) +
   geom_line() +
   facet_wrap(~Jahr, scales = "free_x", ncol = 1)
 ```
@@ -202,7 +202,7 @@ ggplot(data = d_donau_max_sd, mapping = aes(x = Datum, y = Abfluss)) +
 Jahre mit größter Standardabweichung
 
 ```{r}
-jahre <- (d_donau_sd |> arrange(desc(sd)) |> head(3))$Jahr
+jahre <- d_donau_sd |> slice_max(sd, n = 3) |> pull(Jahr)
 d_donau_max_sd <- d_donau |> filter(Jahr %in% jahre)
 ggplot(data = d_donau_max_sd, mapping = aes(x = Datum, y = Abfluss)) +
   geom_line() +
@@ -221,12 +221,12 @@ Bestimmen Sie das Jahr mit dem jeweils kleinsten und jeweils größten Gesamtabf
 :::
 
 ::: {.lm-solution}
-Jahre mit größtem und kleinsten Gesamtabfluss (Summe aller Tage)
+Jahre mit größtem und kleinstem Gesamtabfluss (Summe aller Tage)
 
 ```{r}
 d_donau_jahressumme <- d_donau |>
   group_by(Jahr) |>
-  summarise(Abfluss = sum(Abfluss)) |>
+  summarize(Abfluss = sum(Abfluss)) |>
   filter(Jahr > 1900) |>
   arrange(Abfluss)
 jahre <- c(head(d_donau_jahressumme, 1)$Jahr, tail(d_donau_jahressumme, 1)$Jahr)
@@ -235,6 +235,8 @@ ggplot(data = d_donau_min_max, mapping = aes(x = Datum, y = Abfluss)) +
   geom_line() +
   facet_wrap(~Jahr, scales = "free_x", ncol = 1)
 ```
+
+- Jahr 1900 ausgelassen, da die Messungen erst am 1. November 1900 beginnen
 :::
 
 ### Monats-Mittelwerte
@@ -251,7 +253,7 @@ Stellen Sie die Mittelwerte sowie das obere und untere Quartil jedes Monats dar.
 ```{r}
 dd2 <- d_donau |>
   group_by(Monat) |>
-  summarise(
+  summarize(
     mean = mean(Abfluss),
     q25 = quantile(Abfluss, probs = 0.25),
     q75 = quantile(Abfluss, probs = 0.75)

@@ -10,11 +10,11 @@ library(tidyverse)
 
 ### Einlesen und Aufbereiten der Daten
 
-Lesen Sie die Datei `daten/BefragungMVP2017_0.xlsx`ein und bereiten Sie die Daten auf. Hinweise zur Kodierung finden Sie in `daten/BefragungMVP2017_0_kodierung.xlsx`. Der resultierende Datensatz sollte folgende Merkmale beinhalten:
+Lesen Sie die Datei `daten/BefragungMVP2017_0.xlsx` ein und bereiten Sie die Daten auf. Hinweise zur Kodierung finden Sie in `daten/BefragungMVP2017_0_kodierung.xlsx`. Der resultierende Datensatz sollte folgende Merkmale beinhalten:
 
-- `zeit`: Wegezeit bis zur Hochschule
+- `zeit`: Fahrzeit bis zur Hochschule
 
-- `im_ruhrgebiet`: Logischer Wert ob der Wohnort im Ruhrgebiet liegt oder nicht
+- `im_ruhrgebiet`: Logischer Wert, ob der Wohnort im Ruhrgebiet liegt oder nicht
 
 - `geschlecht`: Buchstabe `m` oder `w`
 
@@ -50,17 +50,19 @@ d_mb <- read_excel("daten/BefragungMVP2017_0.xlsx") |>
   mutate(
     ort = if_else(ort == "IR", ort_ir, ort),
     ort = if_else(ort == "NIR", ort_nir, ort),
-    ort = recode(
+    ort = replace_values(
       ort,
-      "Wupperta" = "Wuppertal",
-      "Remschei" = "Remscheid",
+      "Wupperta" ~ "Wuppertal",
+      "Remschei" ~ "Remscheid",
+      "Mühlheim a.d. Ruhr" ~ "Mülheim"
     )
   ) |>
   filter(!is.na(vm_heute)) |>
   select(-ends_with("_id"), -ort_ir, -ort_nir)
 ```
 
-- Die Kodierung steht in einer eigenen Excel-Tabelle.
+- Für jedes Tabellenblatt der Kodierung ein eigenes `left_join()`
+- Auch in der Kodierung ist ein Ort falsch geschrieben ("Mühlheim a.d. Ruhr")
 :::
 
 ### Häufigkeiten
@@ -69,12 +71,7 @@ d_mb <- read_excel("daten/BefragungMVP2017_0.xlsx") |>
 
 - Zeigen Sie für jeden Fachbereich in einem Balkendiagramm die gewählten Verkehrsmittel.
 
-- Stellen Sie die fünf häufigsten Orte und ihre Anzahl in einem Balkendiagramm dar. Erstellen Sie für alle anderen Orte ebenfalls den Balken "Andere".
-
-Erstellen Sie zusätzlich Boxplots zu folgenden Zusammenhängen:
-
-- Fahrzeiten und Ort
-- Fahrzeiten und Verkehrsmittel
+- Stellen Sie die fünf häufigsten Orte und ihre Anzahl in einem Balkendiagramm dar. Erstellen Sie für alle anderen Orte zusätzlich einen Balken "Andere".
 
 ::: {.lm-scaffold}
 ```{r}
@@ -104,7 +101,7 @@ ggplot(data = d_mb) +
     mapping = aes(x = fct_infreq(fachbereich), fill = vm_heute),
     position = position_dodge(preserve = "single")
   ) +
-  labs(y = "Anzahl", x = "Fachbereich")
+  labs(y = "Anzahl", x = "Fachbereich", fill = "Verkehrsmittel")
 ```
 
 - Mit `position = position_dodge(preserve = "single")` werden die Balken nebeneinander dargestellt
@@ -115,42 +112,41 @@ Häufigste Orte
 orte <- d_mb |>
   drop_na(ort) |>
   group_by(ort) |>
-  summarise(n = n()) |>
+  summarize(n = n()) |>
   slice_max(n, n = 5) |>
   pull("ort")
 d_mb <- d_mb |>
   mutate(
-    ort2 = if_else(ort %in% orte, ort, "Andere"),
+    ort2 = case_when(
+      ort %in% orte ~ ort,
+      !is.na(ort) ~ "Andere"
+    ),
     ort2 = factor(ort2, levels = c(orte, "Andere"))
   )
-ggplot(data = d_mb) +
+ggplot(data = drop_na(d_mb, ort2)) +
   geom_bar(
-    mapping = aes(x = ort2, fill = ort),
+    mapping = aes(x = ort2, fill = ort2),
     show.legend = FALSE
   ) +
   labs(y = "Anzahl", x = "Ort")
 ```
 
+- Fehlende Orte bleiben `NA` und werden mit `drop_na()` weggelassen
 - Mit `ort2 = factor(ort2, levels = c(orte, "Andere"))` wird die Reihenfolge festgelegt
-
-Fahrzeiten und Ort
-
-```{r}
-ggplot(data = d_mb) +
-  geom_boxplot(mapping = aes(x = ort2, y = zeit))
-```
-
-Fahrzeiten und Verkehrsmittel
-
-```{r}
-ggplot(data = d_mb) +
-  geom_boxplot(mapping = aes(x = vm_heute, y = zeit))
-```
 :::
 
 ### Wegstrecke und Fahrzeit
 
-Stellen Sie mit Verwendung der Orte Essen, Dortmund, Herne, Wuppertal, Gelsenkirchen und Mülheim dar, ob ein Zusammenhang zwischen Strecke und Fahrzeit erkennbar ist.
+Stellen Sie mit Verwendung der Orte Essen, Dortmund, Herne, Wuppertal, Gelsenkirchen und Mülheim dar, ob ein Zusammenhang zwischen Strecke und Fahrzeit erkennbar ist. Verwenden Sie dazu die folgenden Entfernungen zur Hochschule:
+
+Ort           | Entfernung (km)
+--------------|----------------
+Essen         | 17.8
+Dortmund      | 15.4
+Herne         | 10.7
+Wuppertal     | 21.4
+Gelsenkirchen | 14.1
+Mülheim       | 27.2
 
 ::: {.lm-scaffold}
 ```{r}
@@ -174,15 +170,21 @@ d_e <- tibble(
 d_mb_e <- d_mb |> left_join(d_e, by = join_by(ort)) |> filter(!is.na(entfernung))
 ggplot(data = d_mb_e) +
   geom_point(mapping = aes(x = entfernung, y = zeit, color = fachbereich)) +
-  scale_x_continuous(breaks = d_e$entfernung, minor_breaks = NULL)
+  scale_x_continuous(breaks = d_e$entfernung, minor_breaks = NULL) +
+  labs(x = "Entfernung", y = "Fahrzeit", color = "Fachbereich")
 ```
 
 - Kein unmittelbarer Zusammenhang erkennbar
 :::
 
-### Reisezeit und Verkehrsmittel
+### Fahrzeit nach Ort und Verkehrsmittel
 
-Erstellen Sie für jedes Verkehrsmittel einen Boxplot für die Reisezeit und deuten Sie kurz das Ergebnis.
+Erstellen Sie Boxplots der Fahrzeit
+
+- für die Orte aus dem Balkendiagramm (fünf häufigste Orte und "Andere") und
+- für die Verkehrsmittel.
+
+Deuten Sie kurz das Ergebnis.
 
 ::: {.lm-scaffold}
 ```{r}
@@ -191,11 +193,25 @@ Erstellen Sie für jedes Verkehrsmittel einen Boxplot für die Reisezeit und deu
 :::
 
 ::: {.lm-solution}
+Fahrzeit und Ort
+
 ```{r}
-ggplot(data = d_mb) +
-  geom_boxplot(mapping = aes(x = vm_heute, y = zeit), varwidth = TRUE)
+ggplot(data = drop_na(d_mb, ort2)) +
+  geom_boxplot(mapping = aes(x = ort2, y = zeit)) +
+  labs(x = "Ort", y = "Fahrzeit")
 ```
 
+- Aus Bochum ist man meist kurz unterwegs, bei "Andere" streut die Fahrzeit am stärksten
+
+Fahrzeit und Verkehrsmittel
+
+```{r}
+ggplot(data = d_mb) +
+  geom_boxplot(mapping = aes(x = vm_heute, y = zeit), varwidth = TRUE) +
+  labs(x = "Verkehrsmittel", y = "Fahrzeit")
+```
+
+- Mit `varwidth = TRUE` hängt die Breite der Boxen von der Anzahl der Beobachtungen ab
 - Mit dem ÖPNV ist man tendenziell länger unterwegs
 :::
 :::
