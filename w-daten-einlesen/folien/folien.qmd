@@ -22,15 +22,17 @@ source(rprojroot::has_file("_bcd-setup.R")$find_file("_bcd-setup.R"))
 
 []{.down40}
 
-- Sammlung von Bibliotheken für Data-Science in R
+- Sammlung von Bibliotheken für Data Science in R
 - Durchgängige Designphilosophie und Datenstrukturen
 - Viele Dinge leichter und eleganter zu erledigen als in 'reinem' R
 - Ursprünglich von Hadley Wickham, heute viele Entwickler
-- Einführung vom Autor auf [Youtube](https://youtu.be/MjHQo-t2v_c) (englisch)
+- Einführung vom Autor auf [YouTube](https://youtu.be/MjHQo-t2v_c) (englisch)
 
 # Excel-Dateien lesen
 
 ## Funktion `read_excel(...)`
+
+[]{.down40}
 
 ### Paket laden
 
@@ -38,30 +40,36 @@ source(rprojroot::has_file("_bcd-setup.R")$find_file("_bcd-setup.R"))
 library(readxl)
 ```
 
+[]{.down60}
+
 ### Tabelle einlesen
 
 ```{.r}
 d <- read_excel(Dateiname, Argumente...)
 ```
 
+[]{.down60}
+
 ### Die wichtigsten Argumente
 
-Argument        | Bedeutung                                   | Optional
-----------------|---------------------------------------------|---------
-skip = 5        | Anzahl zeilen, die überlesen werden sollten | Ja
-range = "B2:G5" | Einzulesender Bereich (ersetzt `skip`)      | Ja
-sheet = "Name"  | Tabellenblatt, das gelesen werden soll      | Ja
+Argument          | Bedeutung                                     | Optional
+------------------|-----------------------------------------------|---------
+`skip = 5`        | Anzahl Zeilen, die übersprungen werden sollen | Ja
+`range = "B2:G5"` | Einzulesender Bereich (ersetzt `skip`)        | Ja
+`sheet = "Name"`  | Tabellenblatt, das gelesen werden soll        | Ja
 
 ## Beispiel 1: Einfache Tabelle
 
 []{.down50}
 
 ::: {.columns}
-::: {.column width="42%"}
+::: {.column width="53%"}
 []{.up10}
 ![](bilder/tabelle.png)
 :::
-::: {.column width="58%"}
+::: {.column width="2%"}
+:::
+::: {.column width="45%"}
 []{.up20}
 ```{r}
 read_excel("daten/tabelle.xlsx")
@@ -72,39 +80,38 @@ read_excel("daten/tabelle.xlsx")
 []{.down50}
 
 - `read_excel(...)` liest [Excel-Datei](daten/tabelle.xlsx) und gibt Dataframe zurück
-- Im einfachsten Fall nur Datei angeben, Inhalt von erstem Tabellenblatt
-- Datentypen der Spalten werden korrekt erkannt
+- Im einfachsten Fall nur Datei angeben, Inhalt vom ersten Tabellenblatt
+- Datentypen der Spalten werden erkannt, falls richtig in Tabelle
 
-## Leider nicht immer so einfach
+## Etwas komplizierter
 
 []{.down50}
 
 ![](bilder/excel-screenshot.svg)
 
-[]{.down50}
-
-Wo liegt das Problem?
-
-- Es soll bestimmtes Tabellenblatt gelesen werden
-- Bereiche links und oben sollen ignoriert werden
-
-→ Importassistent!
-
 ## Importassistent 1/3
 
-![](bilder/importassistent-1.svg)
+![](bilder/importassistent-1.svg){width="70%"}
+
+[]{.down30}
+
+1. Excel-Datei im Ordner `Daten` auswählen
+2. Gewünschtes Tabellenblatt selektieren
+3. Import anstoßen
 
 ## Importassistent 2/3
 
-![](bilder/importassistent-2.svg)
+![](bilder/importassistent-2.svg){width="70%"}
 
 ## Importassistent 3/3
 
+[]{.down60}
+
 ```{r}
-read_excel("daten/unistrasse-2017.xlsx", sheet = "raw(T)", range = "B2:H20712")
+read_excel("daten/unistrasse-2017.xlsx", sheet = "raw(T)")
 ```
 
-- Einstellung in Excel unvollständig, daher Datum nicht richtig gelesen
+- Anweisung aus Importassistent kopieren
 
 # CSV-Dateien einlesen
 
@@ -130,7 +137,9 @@ Datei [beispiel-1.csv](daten/beispiel-1.csv){download=""}
 {{< include daten/beispiel-1.csv >}}
 ```
 :::
-::: {.column width="55%"}
+::: {.column width="5%"}
+:::
+::: {.column width="50%"}
 []{.up10}
 
 - Einträge durch "`,`" getrennt
@@ -154,7 +163,9 @@ read_csv("daten/beispiel-1.csv")
 read_csv("daten/beispiel-1.csv")
 ```
 :::
-::: {.column width="55%"}
+::: {.column width="5%"}
+:::
+::: {.column width="50%"}
 - Datentypen richtig erkannt
 :::
 :::
@@ -169,7 +180,9 @@ Datei [beispiel-2.csv](daten/beispiel-2.csv){download=""}
 {{< include daten/beispiel-2.csv >}}
 ```
 :::
-::: {.column width="55%"}
+::: {.column width="5%"}
+:::
+::: {.column width="50%"}
 []{.up10}
 
 - Einträge durch "`;`" getrennt
@@ -193,8 +206,10 @@ read_csv2("daten/beispiel-2.csv")
 read_csv2("daten/beispiel-2.csv")
 ```
 :::
-::: {.column width="55%"}
-- Datum nicht richtig erkannt
+::: {.column width="5%"}
+:::
+::: {.column width="50%"}
+- Datum als Zeichenkette 😡
 :::
 :::
 
@@ -208,7 +223,9 @@ Datei [beispiel-3.csv](daten/beispiel-3.csv){download=""}
 {{< include daten/beispiel-3.csv >}}
 ```
 :::
-::: {.column width="55%"}
+::: {.column width="5%"}
+:::
+::: {.column width="50%"}
 []{.up10}
 
 - Einträge durch "`;`" getrennt
@@ -232,11 +249,13 @@ read_delim("daten/beispiel-3.csv", delim = ";", trim_ws = TRUE, locale = locale(
 read_delim("daten/beispiel-3.csv", delim = ";", trim_ws = TRUE, locale = locale(decimal_mark = ".", grouping_mark = ","))
 ```
 :::
-::: {.column width="55%"}
+::: {.column width="5%"}
+:::
+::: {.column width="50%"}
 - `delim`: *Delimiter* ist das Trennzeichen
 - `locale`: Länderspezifische Dinge
 - `trim_ws`: Entfernt Leerzeichen
-- Datum nicht richtig erkannt
+- Datum als Zeichenkette 😡
 :::
 :::
 
@@ -250,7 +269,9 @@ Datei [beispiel-4.csv](daten/beispiel-4.csv){download=""}
 {{< include daten/beispiel-4.csv >}}
 ```
 :::
-::: {.column width="55%"}
+::: {.column width="5%"}
+:::
+::: {.column width="50%"}
 []{.up10}
 
 - Datei ISO-8859-1 [kodiert](https://de.wikipedia.org/wiki/Zeichenkodierung)
@@ -274,7 +295,9 @@ read_csv2("daten/beispiel-4.csv", locale = locale(encoding = "iso-8859-1"))
 read_csv2("daten/beispiel-4.csv", locale = locale(encoding = "iso-8859-1"))
 ```
 :::
-::: {.column width="55%"}
+::: {.column width="5%"}
+:::
+::: {.column width="50%"}
 - Kodierung beim Einlesen angeben
 :::
 :::
@@ -300,18 +323,18 @@ read_delim(
 #| eval: false
 read_csv(Dateiname, Argumente...)   # Amerikanische Konvention
 read_csv2(Dateiname, Argumente...)  # Deutsche Konvention
-read_delim(Dateiname, locale=locale(decimal_mark=".", grouping_mark=","), Argumente...)
+read_delim(Dateiname, delim = ";", locale = locale(decimal_mark = ".", grouping_mark = ","), Argumente...)
 ```
 
 []{.down80}
 
 ### Die wichtigsten Argumente
 
-Argument                 | Bedeutung                                   | Optional
--------------------------|---------------------------------------------|---------
-`skip = 5`               | Anzahl Zeilen, die überlesen werden sollten | Ja
-`trim_ws = TRUE`         | Leerzeichen entfernen (für `read_delim`)    | Ja
-`show_col_types = FALSE` | Ausgabe unterdrücken                        | Ja
+Argument                 | Bedeutung                                     | Optional
+-------------------------|-----------------------------------------------|---------
+`skip = 5`               | Anzahl Zeilen, die übersprungen werden sollen | Ja
+`trim_ws = TRUE`         | Leerzeichen entfernen (für `read_delim`)      | Ja
+`show_col_types = FALSE` | Ausgabe unterdrücken                          | Ja
 
 : {tbl-colwidths="[35, 55, 10]"}
 
@@ -338,13 +361,15 @@ Argument                 | Bedeutung                                   | Optiona
 :::
 :::
 
+. . .
+
 → Relevant für Benotung!
 
 ## Beim Einlesen von Daten gilt immer
 
 []{.down120}
 
-- In der Regel funktioniert es nicht auf Anhieb
+- Funktioniert nie auf Anhieb!
 - Eingelesene Daten sehr sorgfältig anschauen!
 - Überblick verschaffen mit `summary(d)` und/oder `str(d)`
 
