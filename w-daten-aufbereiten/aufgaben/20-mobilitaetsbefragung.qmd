@@ -43,10 +43,22 @@ d_mb <- read_excel("daten/BefragungMVP2017_0.xlsx") |>
     zeit = V6_Zeit
   ) |>
   mutate(im_ruhrgebiet = ort_id != 9) |>
-  left_join(read_excel("daten/BefragungMVP2017_0_kodierung.xlsx", sheet = "geschlecht"), by = join_by(geschlecht_id)) |>
-  left_join(read_excel("daten/BefragungMVP2017_0_kodierung.xlsx", sheet = "fachbereich"), by = join_by(fachbereich_id)) |>
-  left_join(read_excel("daten/BefragungMVP2017_0_kodierung.xlsx", sheet = "vm_heute"), by = join_by(vm_heute_id)) |>
-  left_join(read_excel("daten/BefragungMVP2017_0_kodierung.xlsx", sheet = "ort"), by = join_by(ort_id)) |>
+  left_join(
+    read_excel("daten/BefragungMVP2017_0_kodierung.xlsx", sheet = "geschlecht"),
+    by = join_by(geschlecht_id)
+  ) |>
+  left_join(
+    read_excel("daten/BefragungMVP2017_0_kodierung.xlsx", sheet = "fachbereich"),
+    by = join_by(fachbereich_id)
+  ) |>
+  left_join(
+    read_excel("daten/BefragungMVP2017_0_kodierung.xlsx", sheet = "vm_heute"),
+    by = join_by(vm_heute_id)
+  ) |>
+  left_join(
+    read_excel("daten/BefragungMVP2017_0_kodierung.xlsx", sheet = "ort"),
+    by = join_by(ort_id)
+  ) |>
   mutate(
     ort = if_else(ort == "IR", ort_ir, ort),
     ort = if_else(ort == "NIR", ort_nir, ort),
