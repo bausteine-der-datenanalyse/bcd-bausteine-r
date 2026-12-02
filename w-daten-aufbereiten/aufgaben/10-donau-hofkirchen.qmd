@@ -1,13 +1,27 @@
 ```{r}
 #| label: setup
 #| include: false
-library(gt)
 library(readxl)
 library(tidyverse)
 ```
 
 ::: {#exr-donau-hofkirchen}
 ## Abfluss der Donau bei Hofkirchen
+
+### Aufbau der Datei
+
+Öffnen Sie die Datei `daten/6342800.day` in Positron. Um was für eine Datei handelt es sich? Welchen Konventionen genügt sie?
+
+::: {.lm-solution}
+- Textdatei des Global Runoff Data Centre (GRDC) mit den mittleren täglichen Abflüssen der Donau am Pegel Hofkirchen in m³/s von November 1900 bis Dezember 2013
+- 40 Kopfzeilen mit Beschreibung, jeweils beginnend mit `#`, danach eine Zeile mit den Spaltennamen und die Daten
+- Einträge durch "`;`" getrennt und mit Leerzeichen aufgefüllt
+- Dezimaltrenner "`.`", kein Tausendertrenner
+- Datum mit Jahr-Monat-Tag (`YYYY-MM-DD`), keine Uhrzeit (`--:--`)
+- Fehlende Werte laut Kopfzeilen als -999, in `Original` kommen keine vor
+- Kodierung ISO-8859-1, betrifft nur die Kopfzeilen (z. B. `m³/s`)
+- Trennzeichen wie bei der deutschen, Dezimaltrenner wie bei der amerikanischen Konvention, daher Einlesen mit `read_delim()`, `skip = 40` und `trim_ws = TRUE`
+:::
 
 ### Einlesen und Aufbereiten der Daten
 
