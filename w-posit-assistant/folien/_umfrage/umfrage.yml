@@ -1,0 +1,73 @@
+# Umfrage zu Beginn der Vorlesung (Particify)
+# CSV zum Importieren, im Hauptordner von mathematik-b: Rscript administration/particify-csv.R <pfad>/umfrage.yml
+# typ: einfach, mehrfach (mit antworten, richtig optional), skala (Zustimmung, 5 Stufen), wortwolke, freitext
+
+- typ: einfach
+  frage: Wie oft nutzen Sie KI-Chats wie ChatGPT, Gemini oder Copilot?
+  antworten:
+    - Täglich
+    - Mehrmals pro Woche
+    - Mehrmals im Monat
+    - Seltener
+    - Nie
+
+- typ: mehrfach
+  frage: Welche KI-Werkzeuge haben Sie schon genutzt?
+  antworten:
+    - ChatGPT
+    - Gemini
+    - Microsoft Copilot
+    - Claude
+    - DeepSeek
+    - Le Chat (Mistral)
+    - KI:connect.nrw
+    - Andere
+    - Keine
+
+- typ: mehrfach
+  frage: Wie nutzen Sie KI?
+  antworten:
+    - Im Browser
+    - App auf dem Handy
+    - App auf dem Computer
+    - In Office-Programmen, z. B. Word oder Outlook
+    - In Suchmaschinen, z. B. KI-Antworten bei Google
+    - In Messengern, z. B. Meta AI in WhatsApp
+    - Erweiterung in der Programmierumgebung, z. B. GitHub Copilot in VS Code
+    - Gar nicht
+
+- typ: mehrfach
+  frage: Wofür nutzen Sie KI?
+  antworten:
+    - Texte schreiben oder überarbeiten
+    - Übersetzen
+    - Sich etwas erklären lassen
+    - Programmieren
+    - Mathematik- und Statistikaufgaben
+    - Recherche
+    - Privates
+    - Gar nicht
+
+- typ: einfach
+  frage: Haben Sie KI schon für R genutzt, z. B. für die Aufgaben dieser Veranstaltung?
+  antworten:
+    - Ja, oft
+    - Ja, manchmal
+    - Nein
+
+- typ: skala
+  frage: Die Antworten von KI-Werkzeugen waren für mich bisher hilfreich.
+
+- typ: einfach
+  frage: Haben Sie schon falsche Antworten einer KI bemerkt?
+  antworten:
+    - Ja, oft
+    - Ja, manchmal
+    - Nein
+    - Ich habe nie nachgeprüft
+
+- typ: wortwolke
+  frage: KI im Studium ist für mich …
+
+- typ: freitext
+  frage: Ihre beste oder schlechteste Erfahrung mit KI?

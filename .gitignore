@@ -20,3 +20,6 @@ DWDdata
 **/*.quarto_ipynb
 w-tipps-und-tricks/folien/daten/test.RData
 w-zeitreihen/folien/daten/d_wind_raw.RData
+
+# Particify import, written by administration/particify-csv.R in mathematik-b
+w-*/folien/_umfrage/*.csv

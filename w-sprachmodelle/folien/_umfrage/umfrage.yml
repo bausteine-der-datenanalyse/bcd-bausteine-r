@@ -1,0 +1,64 @@
+# Quiz zu Beginn der Vorlesung (Particify): Was wissen die Studierenden über Sprachmodelle und ihre Grenzen?
+# CSV zum Importieren, im Hauptordner von mathematik-b: Rscript administration/particify-csv.R <pfad>/umfrage.yml
+# typ: einfach, mehrfach (mit antworten, richtig optional), skala (Zustimmung, 5 Stufen), wortwolke, freitext
+
+- typ: einfach
+  frage: Wofür steht LLM?
+  antworten:
+    - Large Language Model
+    - Logical Learning Machine
+    - Linear Language Method
+    - Weiß ich nicht
+  richtig: Large Language Model
+
+- typ: einfach
+  frage: Was ist im Zusammenhang mit Sprachmodellen ein Token?
+  antworten:
+    - Ein Stück Text, z. B. ein Wort oder Wortteil, mit dem ein Sprachmodell rechnet
+    - Ein Zugangscode für die Nutzung einer KI
+    - Eine einzelne Antwort des Sprachmodells
+    - Weiß ich nicht
+  richtig: Ein Stück Text, z. B. ein Wort oder Wortteil, mit dem ein Sprachmodell rechnet
+
+- typ: einfach
+  frage: Was ist ein neuronales Netz?
+  antworten:
+    - Ein Rechenmodell aus vielen verknüpften einfachen Einheiten, dessen Parameter aus Daten gelernt werden
+    - Eine Datenbank mit Fragen und passenden Antworten
+    - Ein Verbund von Servern, die gemeinsam rechnen
+    - Weiß ich nicht
+  richtig: Ein Rechenmodell aus vielen verknüpften einfachen Einheiten, dessen Parameter aus Daten gelernt werden
+
+- typ: einfach
+  frage: Was macht ein Sprachmodell, wenn es eine Antwort erzeugt?
+  antworten:
+    - Es wählt Stück für Stück ein nächstes Token anhand von Wahrscheinlichkeiten
+    - Es sucht die passende Antwort in einer Datenbank
+    - Es durchsucht das Internet und fasst die Treffer zusammen
+    - Weiß ich nicht
+  richtig: Es wählt Stück für Stück ein nächstes Token anhand von Wahrscheinlichkeiten
+
+- typ: einfach
+  frage: Ein Sprachmodell merkt, wenn seine Antwort falsch ist.
+  antworten: [Richtig, Falsch, Weiß ich nicht]
+  richtig: Falsch
+
+- typ: einfach
+  frage: Auf dieselbe Frage gibt ein Sprachmodell immer dieselbe Antwort.
+  antworten: [Richtig, Falsch, Weiß ich nicht]
+  richtig: Falsch
+
+- typ: einfach
+  frage: Ein Sprachmodell kann Quellen erfinden, die es nicht gibt.
+  antworten: [Richtig, Falsch, Weiß ich nicht]
+  richtig: Richtig
+
+- typ: einfach
+  frage: Ein Sprachmodell kennt R-Pakete, die erst nach seinem Training erschienen sind.
+  antworten: [Richtig, Falsch, Weiß ich nicht]
+  richtig: Falsch
+
+- typ: einfach
+  frage: Was ich in einen KI-Chat eingebe, kann beim Anbieter gespeichert werden.
+  antworten: [Richtig, Falsch, Weiß ich nicht]
+  richtig: Richtig

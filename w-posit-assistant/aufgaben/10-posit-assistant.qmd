@@ -4,13 +4,34 @@
 library(tidyverse)
 ```
 
-Für diese Aufgaben brauchen Sie Posit Assistant mit einem Zugang über KI:connect.nrw, wie in den Folien beschrieben. Laden Sie das Positron-Projekt [${work-files}](${work-files}) herunter und entpacken Sie die Datei. Bearbeiten Sie die Aufgaben in `${name}-${exercises}.qmd`. Notieren Sie zu jeder Aufgabe kurz Ihren Auftrag an Posit Assistant und was Sie am Ergebnis geprüft haben.
+Für diese Aufgaben brauchen Sie Posit Assistant mit einem Zugang über KI:connect.nrw, den Sie in der ersten Aufgabe einrichten. Laden Sie das Positron-Projekt [${work-files}](${work-files}) herunter und entpacken Sie die Datei. Bearbeiten Sie die Aufgaben in `${name}-${exercises}.qmd`. Notieren Sie zu jeder Aufgabe kurz Ihren Auftrag an Posit Assistant und was Sie am Ergebnis geprüft haben.
 
 ::: {#exr-zugang}
 ## Zugang einrichten
 
-1. Erzeugen Sie in KI:connect.nrw einen API-Schlüssel und verbinden Sie Posit Assistant damit.
+### API-Schlüssel erzeugen
+
+1. Öffnen Sie [chat.kiconnect.nrw](https://chat.kiconnect.nrw) und melden Sie sich mit dem Konto der Hochschule an.
+1. Klicken Sie unten links auf Ihren Namen, dann auf „API-Schlüsselverwaltung“.
+1. Erzeugen Sie einen neuen Schlüssel und kopieren Sie ihn sofort, er wird nur einmal angezeigt.
+
+![](_bilder/kiconnect-api-schluessel.svg){width=70% fig-align="center"}
+
+### Posit Assistant verbinden
+
+1. Öffnen Sie die Befehlspalette (`Cmd+Shift+P` bzw. `Ctrl+Shift+P`) und wählen Sie „Posit Assistant: Configure AI Providers“.
+1. Fügen Sie einen eigenen Anbieter hinzu: Name `KI:connect`, Typ *OpenAI compatible*.
+1. Tragen Sie die Base URL `https://chat.kiconnect.nrw/api/v1` und Ihren API-Schlüssel ein.
+1. Wählen Sie Deepseek als Modell aus.
+
+![](_bilder/posit-assistant-anbieter.svg){width=70% fig-align="center"}
+
+### Ausprobieren
+
+1. Öffnen Sie den Chat mit dem Symbol von Posit Assistant in der Aktivitätsleiste links.
 1. Fragen Sie Posit Assistant, welche Version von R in Ihrer Session läuft. Woher hat er die Antwort? Prüfen Sie sie selbst.
+
+Hilfe: [KI:connect.nrw](https://kiconnect.pages.rwth-aachen.de/pages/funktionen-und-hilfe.html) und [Posit Assistant](https://assistant.posit.co/docs/getting-started/providers/)
 
 ::: {.lm-scaffold}
 ```{r}
@@ -24,6 +45,57 @@ R.version.string
 ```
 
 Posit Assistant sollte dazu Code in Ihrer R-Session ausführen. Antwortet er, ohne nachzusehen, dann rät er.
+:::
+:::
+
+::: {#exr-pinguine}
+## Pinguine untersuchen
+
+Geben Sie Posit Assistant nacheinander die folgenden Aufträge. Lesen Sie jeweils, welchen Code er ausführen will, bevor Sie ihn freigeben.
+
+1. *Welche Variablen enthält der Dataframe `penguins`? Gibt es fehlende Werte?* Passen die Zahlen in der Antwort zur Ausgabe in der Konsole?
+1. *Erstelle mit ggplot2 Boxplots der Körpermasse je Art. Beschrifte die Achsen auf Deutsch.*
+1. *Berechne Mittelwert und Standardabweichung der Körpermasse je Art und Geschlecht.* Wie wurden fehlende Werte behandelt? Zählen Sie nach, wie viele Pinguine in jeder Gruppe sind. Passen Mittelwerte und Boxplots zusammen?
+1. *Schreib aus unserer Auswertung ein Quarto-Dokument `bericht.qmd`.* Lesen, kürzen und prüfen Sie es, dann rendern Sie es. Text und Code gehören danach Ihnen, also auch die Verantwortung dafür.
+
+::: {.lm-scaffold}
+```{r}
+
+```
+:::
+
+::: {.lm-solution}
+Posit Assistant führt dazu zum Beispiel diesen Code aus:
+
+```{r}
+glimpse(penguins)
+```
+
+```{r}
+penguins |>
+  summarise(across(everything(), \(x) sum(is.na(x))))
+```
+
+Es sind `{r} nrow(penguins)` Pinguine mit `{r} ncol(penguins)` Variablen, bei `sex` fehlen `{r} sum(is.na(penguins$sex))` Werte, bei den Maßen je `{r} sum(is.na(penguins$body_mass))`.
+
+```{r}
+ggplot(data = penguins) +
+  geom_boxplot(mapping = aes(x = species, y = body_mass)) +
+  labs(x = "Art", y = "Körpermasse [g]")
+```
+
+```{r}
+penguins |>
+  group_by(species, sex) |>
+  summarise(mittelwert = mean(body_mass, na.rm = TRUE), sd = sd(body_mass, na.rm = TRUE))
+```
+
+```{r}
+penguins |> count(species, sex)
+```
+
+- Zeilen mit `NA` bei `sex`: Pinguine ohne Angabe zum Geschlecht
+- `na.rm = TRUE` lässt fehlende Werte stillschweigend weg, wie viele es sind, zeigt erst das Nachzählen
 :::
 :::
 
@@ -164,7 +236,7 @@ Der Chat im Browser kennt Ihre Daten nicht und antwortet aus dem, was er im Trai
 ::: {#exr-auswertung-mit-plan}
 ## Kleine Auswertung mit Plan
 
-1. Lassen Sie Posit Assistant mit `/plan` eine kleine Auswertung der Flossenlänge (`flipper_len`) planen: Histogramme je Art sowie Mittelwert und Median je Art.
+1. Lassen Sie Posit Assistant eine kleine Auswertung der Flossenlänge (`flipper_len`) planen: Histogramme je Art sowie Mittelwert und Median je Art. Bitten Sie ihn, erst einen Plan zu zeigen und noch nichts auszuführen.
 1. Lesen Sie den Plan, ändern Sie ihn wenn nötig und lassen Sie ihn umsetzen.
 1. Prüfen Sie das Ergebnis: Verwendet der Code nur Funktionen, die Sie aus der Veranstaltung kennen? Passen Kenngrößen und Histogramme zusammen? Wie wurden fehlende Werte behandelt?
 
