@@ -82,17 +82,17 @@ source(rprojroot::has_file("_bcd-setup.R")$find_file("_bcd-setup.R"))
 
 []{.down40}
 
-Projekt [demo-temperatur.zip](demo-temperatur.zip) mit Monatswerten der Station Essen-Bredeney seit 1887 (Daten: Deutscher Wetterdienst)
+Projekt [demo-temperatur.zip](demo-temperatur.zip) mit Tageswerten der Station Essen-Bredeney seit 1935 (Daten: Deutscher Wetterdienst)
 
 []{.down40}
 
-1. `@daten/produkt_klima_monat_…` *Was steht drin? Nur erklären, nichts ändern.*
+1. *Schau dir die ersten Zeilen von `daten/produkt_klima_tag_…` an. Was steht drin? Nur erklären, nichts ändern.*
 
 1. *Lies die Datei ein und zeig mir die Struktur.* (Rückfrage und Freigabe)
 
 1. Fehlermeldung erklären lassen
 
-1. *Zeichne die Jahresmitteltemperatur als Zeitreihe.* Fehlende Werte (`-999`)?
+1. *Zeichne die Jahresmitteltemperatur als Zeitreihe.* Fehlende Jahre?
 
 1. *Ich möchte den linearen Trend der Jahresmitteltemperatur seit 1950. Mach erst einen Plan und zeig ihn mir.*
 

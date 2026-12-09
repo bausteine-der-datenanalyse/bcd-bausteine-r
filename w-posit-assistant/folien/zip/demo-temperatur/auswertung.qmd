@@ -2,8 +2,6 @@
 title: "Temperatur in Essen"
 ---
 
-Monatswerte der Station Essen-Bredeney (1303) seit 1887, Daten: Deutscher Wetterdienst, <https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/monthly/kl/historical/>
-
 ```{r}
 library(tidyverse)
 ```
