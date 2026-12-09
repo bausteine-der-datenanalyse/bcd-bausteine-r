@@ -1,0 +1,51 @@
+## Teil 1: Einrichten
+
+Für die Aufgaben in Teil 2 brauchen Sie Posit Assistant mit einem Zugang über KI:connect.nrw. Diesen richten Sie hier ein.
+
+::: {#exr-zugang}
+## Zugang einrichten
+
+### API-Schlüssel erzeugen
+
+1. Öffnen Sie [chat.kiconnect.nrw](https://chat.kiconnect.nrw) und melden Sie sich mit dem Konto der Hochschule an.
+
+1. Klicken Sie unten links auf Ihren Namen, dann auf „API-Schlüsselverwaltung“.
+
+1. Erzeugen Sie einen neuen Schlüssel und kopieren Sie ihn sofort, er wird nur einmal angezeigt.
+
+![](_bilder/kiconnect-api-schluessel.png){width=70% fig-align="center"}
+
+### Posit Assistant verbinden
+
+1. Öffnen Sie Posit Assistant mit dem Symbol in der Aktivitätsleiste links.
+
+1. Klicken Sie in Posit Assistant auf das Zahnrad und wählen Sie „Configure AI providers“.
+
+1. Fügen Sie einen eigenen Anbieter hinzu: Name `KI:connect`, Typ *OpenAI compatible*.
+
+1. Tragen Sie die Base URL `https://chat.kiconnect.nrw/api/v1` und Ihren API-Schlüssel ein.
+
+1. Wählen Sie Deepseek als Modell aus.
+
+![](_bilder/posit-assistant-anbieter.png){width=70% fig-align="center"}
+
+### Testen
+
+Fragen Sie Posit Assistant, welche Version von R in Ihrer Session läuft. Woher hat er die Antwort? Prüfen Sie sie selbst.
+
+Hilfe: [KI:connect.nrw](https://kiconnect.pages.rwth-aachen.de/pages/funktionen-und-hilfe.html) und [Posit Assistant](https://assistant.posit.co/docs/getting-started/providers/)
+
+::: {.lm-scaffold}
+```{r}
+
+```
+:::
+
+::: {.lm-solution}
+```{r}
+R.version.string
+```
+
+Posit Assistant sollte dazu Code in Ihrer R-Session ausführen. Antwortet er, ohne nachzusehen, dann rät er.
+:::
+:::
