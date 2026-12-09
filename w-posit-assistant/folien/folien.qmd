@@ -132,7 +132,7 @@ Weitere Informationen: <https://assistant.posit.co>
 
 - Zugriff auf bestimmte Sprachmodelle (u. a. GPT OSS, Mistral Small, DeepSeek)
 
-- Nicht die stärksten aktuellen Modelle, aber für unsere Zwecke völlig in Ordnung
+- Nicht die stärksten aktuellen Modelle, aber für unsere Zwecke hoffentlich in Ordnung
 
 - Anmelden unter [chat.kiconnect.nrw](https://chat.kiconnect.nrw) mit dem Konto der Hochschule
 
@@ -171,8 +171,6 @@ Weitere Informationen: <https://www.oski.nrw/inference/>
 - Symbol von Posit Assistant in der Aktivitätsleiste links öffnet den Chat
 
 - Unten Eingabefeld und Auswahl des Modells
-
-- Dateien mit `@` mitschicken, zum Beispiel `@daten/niederschlag.csv`
 
 ## Rückfragen und Freigaben
 
