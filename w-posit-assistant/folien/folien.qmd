@@ -138,7 +138,7 @@ Weitere Informationen: <https://assistant.posit.co>
 
 []{.down30}
 
-Weitere Informationen: <https://www.oski.nrw/inference/>
+Weitere Informationen: <https://ki-expertisezentrum.nrw/>
 
 ## API-Schlüssel
 
